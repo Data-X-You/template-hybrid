@@ -1,0 +1,11 @@
+# Global owners
+* @Data-X-You/developers
+
+# Infrastructure changes require admin review
+.github/ @Data-X-You/admins
+turbo.json @Data-X-You/admins
+pnpm-workspace.yaml @Data-X-You/admins
+package.json @Data-X-You/admins
+
+# Shared packages — require admin review (breaking changes propagate to all apps)
+packages/ @Data-X-You/admins
