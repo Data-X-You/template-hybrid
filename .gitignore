@@ -1,21 +1,47 @@
+# dependencies
 node_modules/
 .pnpm-store/
+
+# builds and caches
 .next/
-.expo/
-.turbo/
-.vercel/
-dist/
 out/
-build/
-.env
-.env.local
-.env.*.local
+dist/
+web-build/
+.turbo/
 *.tsbuildinfo
-.DS_Store
-*.pem
+next-env.d.ts
+
+# Expo
+.expo/
+expo-env.d.ts
+.metro-health-check*
+
+# generated native folders (Continuous Native Generation)
+apps/mobile/ios/
+apps/mobile/android/
+
+# native signing
 *.jks
 *.p8
 *.p12
 *.key
 *.mobileprovision
+*.pem
+
+# env: only the examples are committed
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel/
+
+# supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# misc
+.DS_Store
 coverage/
+npm-debug.log*
+pnpm-debug.log*
