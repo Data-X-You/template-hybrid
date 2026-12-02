@@ -1,11 +1,13 @@
-# Global owners
+# Everyone reviews everything
 * @Data-X-You/developers
 
-# Infrastructure changes require admin review
+# Infrastructure, config and the database need admin review
 .github/ @Data-X-You/admins
-turbo.json @Data-X-You/admins
-pnpm-workspace.yaml @Data-X-You/admins
 package.json @Data-X-You/admins
-
-# Shared packages — require admin review (breaking changes propagate to all apps)
-packages/ @Data-X-You/admins
+pnpm-workspace.yaml @Data-X-You/admins
+turbo.json @Data-X-You/admins
+apps/web/next.config.ts @Data-X-You/admins
+apps/mobile/app.json @Data-X-You/admins
+apps/mobile/eas.json @Data-X-You/admins
+packages/db/ @Data-X-You/admins
+supabase/ @Data-X-You/admins
