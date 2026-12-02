@@ -1,16 +1,29 @@
-import js from "@eslint/js"
-import tseslint from "typescript-eslint"
-import reactHooks from "eslint-plugin-react-hooks"
+import { defineConfig, globalIgnores } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
 
-export default tseslint.config(
-  js.configs.recommended,
-  ...tseslint.configs.recommended,
+export default defineConfig([
+  ...nextVitals,
+  ...nextTs,
   {
-    plugins: { "react-hooks": reactHooks },
+    // Point the Next.js rules at this app, whichever folder ESLint runs from
+    // (the pre-commit hook runs it from the repo root).
+    settings: { next: { rootDir: import.meta.dirname } },
+  },
+  {
     rules: {
-      ...reactHooks.configs.recommended.rules,
-      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
+      '@typescript-eslint/consistent-type-imports': 'error',
     },
   },
-  { ignores: [".next/**", "node_modules/**"] },
-)
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'coverage/**',
+    'next-env.d.ts',
+    'src/lib/supabase/database.types.ts',
+  ]),
+]);
